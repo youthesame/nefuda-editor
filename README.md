@@ -7,9 +7,3 @@ GitHub Pages にそのまま置ける A4 値札エディタです。
 - 罫線 `0.5pt solid #F2F2F2`
 - 初期フォント: Hina Mincho
 - ブラウザの印刷から PDF 保存
-
-## Files
-
-- `index.html`
-- `styles.css`
-- `app.js`

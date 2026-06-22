@@ -9,8 +9,8 @@
   --label-height: 55mm;
   --rule-color: #f2f2f2;
   --label-font: "Hina Mincho", serif;
-  --name-font-size: 12pt;
-  --price-font-size: 18pt;
+  --name-font-size: 14pt;
+  --price-font-size: 24pt;
   --preview-scale: 1;
   --ui-font: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
 }

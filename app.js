@@ -1,21 +1,21 @@
 const DEFAULT_FONT_URL = "https://fonts.googleapis.com/css2?family=Hina+Mincho&display=swap";
 const DEFAULT_FONT_FAMILY = "\"Hina Mincho\", serif";
-const DEFAULT_NAME_FONT_SIZE = 12;
-const DEFAULT_PRICE_FONT_SIZE = 18;
+const DEFAULT_NAME_FONT_SIZE = 14;
+const DEFAULT_PRICE_FONT_SIZE = 24;
 const STORAGE_KEY = "nefuda-v1";
 const PAGE_SIZE = 10;
 
 const defaultItems = [
+  { name: "ソイジョイ", price: "115" },
   { name: "ごつ盛り", price: "135" },
-  { name: "グミ", price: "115" },
-  { name: "サッポロ一番ホタテ塩", price: "140" },
-  { name: "ぶぶか", price: "250" },
+  { name: "プロテインバー", price: "145" },
   { name: "魚豚", price: "160" },
+  { name: "グミ", price: "170" },
   { name: "麺づくり", price: "210" },
-  { name: "グミ", price: "180" },
-  { name: "グミ", price: "190" },
-  { name: "グミ", price: "200" },
-  { name: "グミ", price: "120" },
+  { name: "カレーメシ", price: "210" },
+  { name: "ペヤング", price: "220" },
+  { name: "最強どん兵衛", price: "220" },
+  { name: "ぶぶか", price: "250" },
 ];
 
 const state = loadState();
