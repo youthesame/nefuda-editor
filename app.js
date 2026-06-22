@@ -30,6 +30,8 @@ const priceFontSizeInput = document.getElementById("priceFontSize");
 const fontStylesheet = document.getElementById("fontStylesheet");
 const sidebarToggle = document.getElementById("sidebarToggle");
 const sidebarRestore = document.getElementById("sidebarRestore");
+const fitButton = document.getElementById("fitButton");
+const previewWrap = document.querySelector(".preview-wrap");
 
 fontUrlInput.value = state.fontUrl;
 fontFamilyInput.value = state.fontFamily;
@@ -71,8 +73,10 @@ priceFontSizeInput.addEventListener("input", () => {
 });
 
 document.getElementById("printButton").addEventListener("click", printPage);
-sidebarToggle.addEventListener("click", () => setEditorHidden(!panel.hidden));
+sidebarToggle.addEventListener("click", () => setEditorHidden(!app.classList.contains("editor-hidden")));
 sidebarRestore.addEventListener("click", () => setEditorHidden(false));
+fitButton.addEventListener("click", () => setFitToWidth(fitButton.getAttribute("aria-pressed") !== "true"));
+window.addEventListener("resize", updatePreviewScale);
 
 function render() {
   renderEditor();
@@ -81,6 +85,11 @@ function render() {
 
 function renderEditor() {
   editor.replaceChildren();
+  const head = document.createElement("div");
+  head.className = "row-head";
+  head.innerHTML = "<span></span><span>商品名</span><span>価格</span>";
+  editor.append(head);
+
   state.items.forEach((item, index) => {
     const row = document.createElement("div");
     row.className = "row";
@@ -90,8 +99,8 @@ function renderEditor() {
     number.textContent = String(index + 1);
 
     const nameLabel = document.createElement("label");
-    nameLabel.textContent = "商品名";
     const nameInput = document.createElement("input");
+    nameInput.setAttribute("aria-label", `${index + 1} 商品名`);
     nameInput.value = item.name;
     nameInput.addEventListener("input", () => {
       item.name = nameInput.value;
@@ -101,8 +110,8 @@ function renderEditor() {
     nameLabel.append(nameInput);
 
     const priceLabel = document.createElement("label");
-    priceLabel.textContent = "価格";
     const priceInput = document.createElement("input");
+    priceInput.setAttribute("aria-label", `${index + 1} 価格`);
     priceInput.inputMode = "numeric";
     priceInput.value = item.price;
     priceInput.addEventListener("input", () => {
@@ -135,6 +144,7 @@ function renderPages() {
     page.append(sheet);
     pages.append(page);
   }
+  updatePreviewScale();
 }
 
 function renderLabel(item) {
@@ -180,9 +190,37 @@ async function printPage() {
 }
 
 function setEditorHidden(hidden) {
-  panel.hidden = hidden;
+  if (hidden) {
+    panel.setAttribute("aria-hidden", "true");
+  } else {
+    panel.removeAttribute("aria-hidden");
+  }
+  panel.inert = hidden;
   sidebarRestore.hidden = !hidden;
   app.classList.toggle("editor-hidden", hidden);
+  requestAnimationFrame(() => {
+    updatePreviewScale();
+    (hidden ? sidebarRestore : sidebarToggle).focus();
+  });
+}
+
+function setFitToWidth(enabled) {
+  fitButton.setAttribute("aria-pressed", String(enabled));
+  updatePreviewScale();
+}
+
+function updatePreviewScale() {
+  if (fitButton.getAttribute("aria-pressed") !== "true") {
+    document.documentElement.style.setProperty("--preview-scale", "1");
+    return;
+  }
+  const page = pages.querySelector(".page");
+  if (!page) return;
+  const available = Math.max(0, previewWrap.clientWidth - 48);
+  const pageWidthMm = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--page-width"));
+  const pageWidthPx = pageWidthMm / 25.4 * 96;
+  const scale = Math.min(1, available / pageWidthPx);
+  document.documentElement.style.setProperty("--preview-scale", scale.toFixed(3));
 }
 
 function loadState() {
