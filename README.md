@@ -1,4 +1,4 @@
-# A4 値札エディタ
+# nefuda editor
 
 - A4 / 10面
 - 1枠 `91mm x 55mm`
